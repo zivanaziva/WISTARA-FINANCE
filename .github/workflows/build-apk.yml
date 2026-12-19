@@ -25,9 +25,9 @@ jobs:
         run: unzip -o WISTARA-FINANCE-source.zip -d .
 
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle -p WISTARA-FINANCE assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: WISTARA-FINANCE-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: WISTARA-FINANCE/app/build/outputs/apk/debug/app-debug.apk
