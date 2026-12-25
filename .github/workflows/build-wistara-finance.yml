@@ -1,1 +1,83 @@
 
+name: Prepare WISTARA FINANCE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'WISTARA-FINANCE-source.zip'
+      - '.github/workflows/build-wistara-finance.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wistara-finance-main
+  cancel-in-progress: false
+
+jobs:
+  prepare-and-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Extract project source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s WISTARA-FINANCE-source.zip
+          rm -rf .wistara-finance-extract
+          mkdir -p .wistara-finance-extract
+          unzip -oq WISTARA-FINANCE-source.zip -d .wistara-finance-extract
+          test -f .wistara-finance-extract/Backend/package.json
+          test -f .wistara-finance-extract/Frontend/package.json
+          rsync -a .wistara-finance-extract/ ./ \
+            --exclude='.git/' \
+            --exclude='WISTARA-FINANCE-source.zip' \
+            --exclude='node_modules/' \
+            --exclude='Frontend/dist/'
+          rm -rf .wistara-finance-extract
+
+      - name: Check backend JavaScript syntax
+        working-directory: Backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          find src -name '*.js' -print0 | xargs -0 -r -n1 node --check
+
+      - name: Install backend dependencies
+        working-directory: Backend
+        run: npm install --no-audit --no-fund --prefer-online
+
+      - name: Install frontend dependencies
+        working-directory: Frontend
+        run: npm install --no-audit --no-fund --prefer-online
+
+      - name: Build frontend
+        working-directory: Frontend
+        run: npm run build
+
+      - name: Save extracted source to repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git reset -- WISTARA-FINANCE-source.zip || true
+          if git diff --cached --quiet; then
+            echo 'No extracted source changes to commit.'
+          else
+            git commit -m 'Prepare WISTARA FINANCE web source'
+            git push
+          fi
