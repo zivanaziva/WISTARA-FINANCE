@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <!-- Cache-bust the HTML shell at the browser level too.
+         nginx already sends Cache-Control: no-store on /, but a reverse
+         proxy (Caddy) or aggressive browser cache can still serve a
+         stale index.html that references a removed bundle hash. These
+         meta tags are a belt-and-suspenders fallback so a freshly built
+         deploy can't be masked by client-side caching. -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>WISTARA FINANCE</title>
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#719470" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- iOS standalone (Add to Home Screen) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="WISTARA FINANCE" />
+
+    <!-- Favicon — SVG scales to any size in modern browser tabs -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="mask-icon" href="/favicon.svg" color="#719470" />
+    <!-- PWA icons. These are GENERATED at build time by
+         `scripts/generate-icons.mjs` (npm prebuild hook) from
+         favicon.svg, so they always match the source. Do not edit by
+         hand; if you change favicon.svg, the icons regen on next
+         `npm run build`. -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+
+    <!-- iOS Safari quirks -->
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Google Identity Services (Sign In With Google) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
