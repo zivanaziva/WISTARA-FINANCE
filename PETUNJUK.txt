@@ -1,0 +1,30 @@
+WISTARA FINANCE — APLIKASI PENCATATAN KEUANGAN MULTI-DOMPET
+
+Fitur:
+- Banyak dompet/rekening dengan saldo awal dan saldo berjalan.
+- Catat uang masuk, uang keluar, dan transfer antar-dompet.
+- Transfer tidak dihitung sebagai pemasukan/pengeluaran.
+- Kode transaksi otomatis berurutan per tanggal: TRX-YYMMDD-0001.
+- Edit dan hapus transaksi; saldo dihitung ulang otomatis.
+- Bukti foto transaksi dikompres di perangkat lalu disimpan di Firestore.
+- Ringkasan harian/bulanan, grafik arus kas 6 bulan, pencarian, filter tanggal/jenis, dan ekspor CSV.
+- Data setiap pengguna dipisahkan dengan Firebase Authentication anonim.
+
+GITHUB / VERCEL
+- Arsip ini disusun agar cocok dengan alur GitHub Actions WISTARA FINANCE: unggah/timpa file WISTARA-FINANCE-source.zip di repository, lalu workflow mengekstrak dan memeriksa sumber.
+- Folder aplikasi web ada di Frontend.
+- Di Vercel, Root Directory: Frontend; Framework Preset: Other; Build Command: npm run build; Output Directory: dist.
+
+FIREBASE (sekali untuk proyek)
+1. Buka Firebase Console proyek zivanaziva-dd5a4.
+2. Authentication > Sign-in method > aktifkan Anonymous.
+3. Pastikan Firestore Database aktif.
+4. Firestore Database > Rules: salin isi Frontend/firestore.rules lalu Publish.
+5. Muat ulang aplikasi. Status di atas menunjukkan Cloud aktif jika koneksi berhasil.
+
+CATATAN PENTING
+- Tidak perlu Docker, Render, TiDB, Redis, server API terpisah, atau Firebase Storage.
+- Foto dikompres sebelum disimpan pada dokumen transaksi Firestore (maksimal sekitar 650 KB).
+- Akun anonim melekat pada browser/perangkat yang sama. Jika data browser dihapus atau berpindah perangkat/browser, UID bisa berbeda. Jangan hapus data browser sebelum tersedia fitur akun tetap/backup lintas perangkat.
+- Ekspor CSV secara berkala sebagai salinan riwayat.
+- Aturan Firestore membatasi data agar hanya dapat dibaca/diubah UID pemilik; jangan menggantinya dengan akses publik.

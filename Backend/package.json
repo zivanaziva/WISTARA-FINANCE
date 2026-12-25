@@ -1,37 +1,9 @@
 {
-  "name": "coinvane-api",
+  "name": "wistara-finance-validation",
   "version": "1.0.0",
-  "type": "module",
-  "license": "AGPL-3.0-or-later",
   "private": true,
+  "description": "No separate backend is required; Firebase Firestore is used directly from the web app.",
   "scripts": {
-    "start": "node src/server.js",
-    "worker": "node src/worker.js",
-    "migrate": "node src/migrate.js"
-  },
-  "dependencies": {
-    "fastify": "^5.8.3",
-    "@fastify/cors": "^10.0.0",
-    "@fastify/jwt": "^9.0.0",
-    "@fastify/helmet": "^12.0.0",
-    "@fastify/rate-limit": "^10.0.0",
-    "@fastify/multipart": "^9.0.0",
-    "fastify-raw-body": "^5.0.0",
-    "mysql2": "^3.11.0",
-    "google-auth-library": "^9.14.0",
-    "plaid": "^27.0.0",
-    "jsonwebtoken": "^9.0.2",
-    "bullmq": "^5.12.0",
-    "ioredis": "^5.4.1",
-    "nodemailer": "^10.0.10",
-    "dotenv": "^16.4.5",
-    "pdfkit": "^0.15.0",
-    "geoip-lite": "^1.4.10",
-    "papaparse": "^5.4.1",
-    "web-push": "^3.6.7",
-    "@simplewebauthn/server": "^13.3.2",
-    "archiver": "^7.0.1",
-    "yauzl": "^3.2.0",
-    "@aws-sdk/client-s3": "^3.750.0"
+    "preinstall": "node scripts/clean-legacy.mjs"
   }
 }
