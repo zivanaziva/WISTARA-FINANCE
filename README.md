@@ -1,12 +1,13 @@
-WISTARA FINANCE — PANDUAN SINGKAT
+WISTARA FINANCE — PANDUAN PEMASANGAN FINAL
 
-1. Upload/replace isi ZIP ini ke repositori GitHub WISTARA FINANCE.
-2. Pastikan Vercel menggunakan folder root repositori (Root Directory: ./) dan deploy ulang.
-3. Di Firebase Console proyek wistara-finance: Authentication > Settings > Authorized domains, tambahkan domain Vercel aplikasi, wistara-finance-pi.vercel.app (sesuai alamat aplikasi yang sedang digunakan).
-4. Authentication > Sign-in method: pastikan Anonymous berstatus Enabled.
-5. Firestore Database > Rules: salin seluruh isi file firestore.rules dari ZIP ini, lalu klik Publish.
-6. Buka ulang aplikasi Vercel. Tunggu tulisan “Cloud aktif” sebelum menambah dompet atau transaksi.
+1. Ganti seluruh isi repositori GitHub dengan isi ZIP ini.
+2. Pastikan Vercel menggunakan root repositori (./) dan tunggu deployment selesai.
+3. Firebase Console > Authentication > Sign-in method: aktifkan Anonymous dan Email/Password. Google Sign-In tidak diperlukan.
+4. Firestore Rules tetap menggunakan aturan UID pribadi yang sudah dipasang; jangan ubah menjadi akses publik.
+5. Buka aplikasi di PERANGKAT YANG SUDAH MEMILIKI DATA LAMA terlebih dahulu. Masuk Pengaturan, masukkan kata sandi bersama minimal 6 karakter, lalu tekan Buat / masuk dengan kata sandi. Proses ini menghubungkan sesi anonim lama ke akun bersama tanpa menghapus data.
+6. Setelah berhasil, buka aplikasi di HP/perangkat lain. Masukkan kata sandi yang SAMA. Data dompet dan transaksi akan tampil dari akun yang sama.
+7. Simpan kata sandi dengan aman. Siapa pun yang memilikinya dapat mengakses data keuangan bersama.
 
-Catatan: data tersimpan per sesi akun anonim pada browser/perangkat tersebut. Browser atau perangkat berbeda dapat memiliki ID anonim berbeda; jangan hapus data situs/browser sebelum menyiapkan metode akun tetap dan pemindahan data.
+PENTING: jangan menghapus data browser/perangkat pertama sebelum langkah 5 berhasil. Jangan membuat kata sandi berbeda di perangkat lain. Jika akun bersama sudah dibuat, perangkat berikutnya harus MASUK menggunakan kata sandi pertama, bukan membuat akun baru.
 
-Bukti transaksi dikompres di browser dan disimpan bersama data transaksi di Firestore.
+Pasang sebagai aplikasi: buka situs melalui Brave Android > menu ⋮ > Install app / Tambahkan ke layar utama. PWA memerlukan internet untuk sinkronisasi cloud.
