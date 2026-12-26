@@ -1,7 +1,12 @@
-# WISTARA FINANCE
+WISTARA FINANCE — PANDUAN SINGKAT
 
-Website pencatatan arus kas multi-dompet. Aplikasi berada di `Frontend/`, menggunakan Firebase Anonymous Authentication dan Firestore, serta diterbitkan sebagai static web app di Vercel.
+1. Upload/replace isi ZIP ini ke repositori GitHub WISTARA FINANCE.
+2. Pastikan Vercel menggunakan folder root repositori (Root Directory: ./) dan deploy ulang.
+3. Di Firebase Console proyek wistara-finance: Authentication > Settings > Authorized domains, tambahkan domain Vercel aplikasi, wistara-finance-pi.vercel.app (sesuai alamat aplikasi yang sedang digunakan).
+4. Authentication > Sign-in method: pastikan Anonymous berstatus Enabled.
+5. Firestore Database > Rules: salin seluruh isi file firestore.rules dari ZIP ini, lalu klik Publish.
+6. Buka ulang aplikasi Vercel. Tunggu tulisan “Cloud aktif” sebelum menambah dompet atau transaksi.
 
-Fitur utama: multi-dompet, pemasukan, pengeluaran, transfer, kode transaksi harian, edit/hapus, bukti foto, ringkasan harian/bulanan, grafik, filter riwayat, dan ekspor CSV.
+Catatan: data tersimpan per sesi akun anonim pada browser/perangkat tersebut. Browser atau perangkat berbeda dapat memiliki ID anonim berbeda; jangan hapus data situs/browser sebelum menyiapkan metode akun tetap dan pemindahan data.
 
-Lihat `PETUNJUK.txt` untuk pengaturan satu kali Firebase dan Vercel.
+Bukti transaksi dikompres di browser dan disimpan bersama data transaksi di Firestore.
