@@ -1,7 +1,7 @@
 WISTARA FINANCE — PANDUAN PEMASANGAN FINAL
 
 1. Ganti seluruh isi repositori GitHub dengan isi ZIP ini.
-2. Pastikan Vercel menggunakan root repositori (./) dan tunggu deployment selesai.
+2. Di Vercel, pastikan Root Directory adalah ./ (root repositori), Framework Preset = Other, Build Command dan Output Directory dikosongkan/nonaktif. File API berada di /api dan situs statis berada di root. Simpan lalu lakukan Redeploy.
 3. Firebase Console > Authentication > Sign-in method: aktifkan Anonymous dan Email/Password. Google Sign-In tidak diperlukan.
 4. Firestore Rules tetap menggunakan aturan UID pribadi yang sudah dipasang; jangan ubah menjadi akses publik.
 5. Buka aplikasi di PERANGKAT YANG SUDAH MEMILIKI DATA LAMA terlebih dahulu. Masuk Pengaturan, masukkan kata sandi bersama minimal 6 karakter, lalu tekan Buat / masuk dengan kata sandi. Proses ini menghubungkan sesi anonim lama ke akun bersama tanpa menghapus data.

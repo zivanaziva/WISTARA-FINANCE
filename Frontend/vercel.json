@@ -1,16 +1,10 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
     {
       "source": "/telegram",
       "destination": "/telegram/index.html"
-    },
-    {
-      "source": "/telegram/(.*)",
-      "destination": "/telegram/$1"
     },
     {
       "source": "/(.*)",
