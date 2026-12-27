@@ -1,0 +1,21 @@
+INTEGRASI TELEGRAM WISTARA FINANCE
+
+Domain Mini App: https://wistara-finance-pi.vercel.app/telegram
+Bot: @WISTARAFINANCE_BOT
+
+Environment Variables Vercel (Production + Preview bila diperlukan):
+1. TELEGRAM_BOT_TOKEN = token bot dari BotFather (jangan kirim ke chat atau commit ke GitHub).
+2. FIREBASE_SERVICE_ACCOUNT_JSON = isi JSON service account Firebase Admin SDK untuk project wistara-finance. Simpan sebagai environment variable rahasia Vercel, jangan masukkan file JSON ke ZIP/GitHub.
+
+BotFather setelah deployment dan env selesai:
+- /setmenubutton
+- pilih @WISTARAFINANCE_BOT
+- masukkan teks: Catat Transaksi
+- masukkan URL: https://wistara-finance-pi.vercel.app/telegram
+
+Pemakaian:
+1. Di web, login dengan kata sandi bersama (bukan sesi anonim), buka Pengaturan > Hubungkan Telegram, buat kode 6 digit.
+2. Buka bot, masukkan kode tersebut di Mini App.
+3. Formulir berisi jenis, dompet, nominal/tanggal, kategori/keterangan, foto bukti opsional, lalu konfirmasi.
+
+PENTING: Jangan aktifkan sampai dua environment variable dipasang dan endpoint diuji. Token bot dan service account adalah rahasia.

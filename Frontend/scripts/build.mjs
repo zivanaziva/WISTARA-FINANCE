@@ -47,4 +47,7 @@ await cp(manifestFile, path.join(dist, 'manifest.webmanifest'));
 await cp(swFile, path.join(dist, 'sw.js'));
 await cp(iconsDir, path.join(dist, 'icons'), { recursive: true });
 
+const telegramDir = path.join(root, 'telegram');
+try { await access(telegramDir); await cp(telegramDir, path.join(dist, 'telegram'), { recursive: true }); } catch {}
+
 console.log('WISTARA FINANCE static build completed.');
