@@ -97,6 +97,17 @@ body[data-theme="coffee"]{--navy:#49352a;--navy2:#78543c;--gold:#e6c28b;--bg:#f5
 body[data-theme="midnight"]{--navy:#101827;--navy2:#33445e;--gold:#d7c16f;--bg:#eceef1}
 body[data-theme="lavender"]{--navy:#43356b;--navy2:#69549a;--gold:#d6b8ef;--bg:#f3eff8}
 
+
+/* Detail polish requested: clean wallet menu, legible daily pills, framed header */
+.wallet:after{display:none!important}
+.wallet .dots{border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:2px 1px!important;min-width:24px;text-align:center;font-size:17px;letter-spacing:1px;color:#171717!important}
+.daily-stats .stat{border:2px solid #202020!important;box-shadow:3px 3px 0 #202020!important}
+.daily-stats .stat small,.daily-stats .stat b{color:#fff!important}
+.daily-stats .stat:first-child{background:#16845b!important}
+.daily-stats .stat:last-child{background:#bd4545!important}
+.top{border:3px solid #202020;border-top:0;border-radius:0 0 29px 29px;box-shadow:6px 6px 0 #202020;margin-bottom:12px;position:relative}
+@media(min-width:760px){.top{border-radius:0 0 29px 29px}}
+
 </style></head><body><div class="app"><header class="top"><div class="topline"><div><div class="brand">WISTARA FINANCE</div><div class="sub ticker"><span>Kelola uang lebih terarah · Catat setiap langkah · WISTARA FINANCE</span></div></div><div class="status" id="cloudStatus">Menghubungkan...</div></div><div class="hero"><div class="eyebrow">Total seluruh saldo</div><div class="balance" id="totalBalance">Rp0</div><div class="stats daily-stats"><div class="stat"><small>Uang masuk hari ini</small><b class="income" id="homeTodayIn">Rp0</b></div><div class="stat"><small>Uang keluar hari ini</small><b class="expense" id="homeTodayOut">Rp0</b></div></div></div></header>
 <main class="content"><section id="dashboard" class="page active"><div class="sectionhead"><h2>Dompet saya</h2><button class="btn light" onclick="openWallet()">＋ Tambah</button></div><div class="wallets" id="walletList"></div><div class="actions"><button class="action" onclick="openTransaction('income')"><span>↙</span>Uang masuk</button><button class="action" onclick="openTransaction('expense')"><span>↗</span>Uang keluar</button><button class="action" onclick="openTransaction('transfer')"><span>⇄</span>Transfer</button></div><div class="sectionhead"><h2>Transaksi terbaru</h2><button class="btn light" onclick="showPage('history')">Lihat semua</button></div><div class="panel" id="recentList"><div class="empty">Belum ada transaksi.</div></div></section>
 <section id="history" class="page"><div class="sectionhead"><h2>Riwayat transaksi</h2><button class="btn" onclick="openTransaction('income')">＋ Catat</button></div><p class="pageintro">Semua pemasukan, pengeluaran, dan transfer dompet.</p><div class="filterrow"><input id="searchTx" placeholder="Cari transaksi / kode..." oninput="renderHistory()"><select id="filterType" onchange="renderHistory()"><option value="all">Semua</option><option value="income">Masuk</option><option value="expense">Keluar</option><option value="transfer">Transfer</option></select></div><div class="filterrow"><input id="filterDate" type="date" aria-label="Filter tanggal" onchange="renderHistory()"><button class="btn light" onclick="$('filterDate').value='';renderHistory()">Reset</button><button class="btn light" onclick="exportCSV()">Ekspor CSV</button></div><div class="panel" id="historyList"></div></section>
