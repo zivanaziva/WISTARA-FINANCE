@@ -53,4 +53,10 @@ const telegramDir = await firstExisting(
 );
 await cp(telegramDir, path.join(dist, 'telegram'), { recursive: true });
 
-console.log('WISTARA FINANCE static build completed, including /telegram.');
+const quickDir = await firstExisting(
+  [path.join(root, 'quick'), path.join(repo, 'quick')],
+  'WISTARA QUICK directory'
+);
+await cp(quickDir, path.join(dist, 'quick'), { recursive: true });
+
+console.log('WISTARA FINANCE static build completed, including /telegram and /quick.');

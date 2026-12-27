@@ -1,0 +1,18 @@
+{
+  "id": "/quick/",
+  "name": "WISTARA QUICK",
+  "short_name": "WISTARA QUICK",
+  "description": "Input transaksi cepat WISTARA FINANCE",
+  "lang": "id-ID",
+  "start_url": "/quick/",
+  "scope": "/quick/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f0e5",
+  "theme_color": "#17283b",
+  "icons": [
+    {"src":"/quick/icons/quick-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/quick/icons/quick-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/quick/icons/quick-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}

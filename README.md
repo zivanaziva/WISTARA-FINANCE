@@ -11,3 +11,7 @@ WISTARA FINANCE — PANDUAN PEMASANGAN FINAL
 PENTING: jangan menghapus data browser/perangkat pertama sebelum langkah 5 berhasil. Jangan membuat kata sandi berbeda di perangkat lain. Jika akun bersama sudah dibuat, perangkat berikutnya harus MASUK menggunakan kata sandi pertama, bukan membuat akun baru.
 
 Pasang sebagai aplikasi: buka situs melalui Brave Android > menu ⋮ > Install app / Tambahkan ke layar utama. PWA memerlukan internet untuk sinkronisasi cloud.
+
+## WISTARA QUICK
+
+The build also publishes `/quick/` as a separate installable quick-entry PWA. It uses the same Firebase project and `wistaraFinanceUsers/{uid}` data as the main app. Sign in with the existing shared WISTARA FINANCE password; the quick app reads the same wallets and writes transactions to the same `transactions` and `dailyCodes` collections. It does not require Telegram. To install on Android, open `https://wistara-finance-pi.vercel.app/quick/` in Brave/Chrome, open the browser menu, then choose Install app / Add to Home screen. Keep the Telegram Mini App available as an alternative input route.

@@ -3,8 +3,24 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/quick",
+      "destination": "/quick/index.html"
+    },
+    {
+      "source": "/quick/",
+      "destination": "/quick/index.html"
+    },
+    {
       "source": "/telegram",
       "destination": "/telegram/index.html"
+    },
+    {
+      "source": "/telegram/(.*)",
+      "destination": "/telegram/$1"
     },
     {
       "source": "/(.*)",
