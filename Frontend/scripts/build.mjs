@@ -47,7 +47,10 @@ await cp(manifestFile, path.join(dist, 'manifest.webmanifest'));
 await cp(swFile, path.join(dist, 'sw.js'));
 await cp(iconsDir, path.join(dist, 'icons'), { recursive: true });
 
-const telegramDir = path.join(root, 'telegram');
-try { await access(telegramDir); await cp(telegramDir, path.join(dist, 'telegram'), { recursive: true }); } catch {}
+const telegramDir = await firstExisting(
+  [path.join(root, 'telegram'), path.join(repo, 'telegram')],
+  'Telegram Mini App directory'
+);
+await cp(telegramDir, path.join(dist, 'telegram'), { recursive: true });
 
-console.log('WISTARA FINANCE static build completed.');
+console.log('WISTARA FINANCE static build completed, including /telegram.');
